@@ -1,0 +1,612 @@
+<!doctype html>
+<!--
+  Project Wind
+  Copyright (c) 2026 Robbe Wulgaert
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="Robbe Wulgaert, AI in de Klas, robbewulgaert.be" />
+  <meta name="copyright" content="Copyright (c) 2026 Robbe Wulgaert" />
+  <!-- generated:favicon -->
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=ff7968036640">
+  <link rel="shortcut icon" type="image/png" sizes="64x64" href="./favicon.png?v=ff7968036640">
+  <!-- /generated:favicon -->
+  <link rel="stylesheet" href="style.css" />
+  <style>@media (max-width: 980px) { .split { grid-template-columns: minmax(0, 1fr); } .cta-band > div { min-width: 0; } h1, h2 { overflow-wrap: anywhere; } }</style>
+  <style id="language-toggle-styles">
+.language-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid rgba(82, 0, 255, 0.22);
+  border-radius: 999px;
+  background: #fff;
+  padding: 4px;
+  box-shadow: 0 10px 24px rgba(82, 0, 255, 0.08);
+}
+.language-toggle a {
+  min-width: 44px;
+  min-height: 36px;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 10px;
+  background: transparent;
+  color: var(--muted, var(--delphi-muted, #625b70));
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+.language-toggle a.is-active {
+  background: var(--brand, var(--brand-purple, var(--delphi-blue, #5200FF)));
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(82, 0, 255, 0.20);
+}
+.language-toggle a:focus-visible {
+  outline: 3px solid rgba(61, 255, 208, 0.75);
+  outline-offset: 2px;
+}
+</style>
+<!-- generated:seo-head -->
+<title>Wind Project</title>
+<meta name="description" content="The Wind Project has students build a wind turbine and use a micro:bit to investigate the electrical energy it generates.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://robbew.github.io/projectwind/en.html">
+<link rel="alternate" hreflang="nl-BE" href="https://robbew.github.io/projectwind/">
+<link rel="alternate" hreflang="en" href="https://robbew.github.io/projectwind/en.html">
+<link rel="alternate" hreflang="x-default" href="https://robbew.github.io/projectwind/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Wind Project">
+<meta property="og:description" content="The Wind Project has students build a wind turbine and use a micro:bit to investigate the electrical energy it generates.">
+<meta property="og:url" content="https://robbew.github.io/projectwind/en.html">
+<meta property="og:image" content="https://robbew.github.io/projectwind/media/Landing_Page_Photo.jpg">
+<meta property="og:image:alt" content="Wind Project — learning project">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wind Project">
+<meta name="twitter:description" content="The Wind Project has students build a wind turbine and use a micro:bit to investigate the electrical energy it generates.">
+<meta name="twitter:image" content="https://robbew.github.io/projectwind/media/Landing_Page_Photo.jpg">
+<meta name="twitter:image:alt" content="Wind Project — learning project">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://robbew.github.io/projectwind/en.html#webpage","url":"https://robbew.github.io/projectwind/en.html","name":"Wind Project","description":"The Wind Project has students build a wind turbine and use a micro:bit to investigate the electrical energy it generates.","inLanguage":"en","about":{"@id":"https://robbew.github.io/projectwind/#resource"},"mainEntity":{"@id":"https://robbew.github.io/projectwind/#resource"}},{"@type":"Person","@id":"https://robbew.github.io/aiindeklas/#robbe-wulgaert","name":"Robbe Wulgaert","url":"https://robbew.github.io/aiindeklas/"},{"@type":["CreativeWork","LearningResource"],"@id":"https://robbew.github.io/projectwind/#resource","name":"Wind Project","description":"The Wind Project has students build a wind turbine and use a micro:bit to investigate the electrical energy it generates.","url":"https://robbew.github.io/projectwind/","creator":{"@id":"https://robbew.github.io/aiindeklas/#robbe-wulgaert"},"license":"https://robbew.github.io/projectwind/LICENSE.md","inLanguage":"en","teaches":["Measuring electrical quantities","Comparing trials and drawing conclusions"],"abstract":"Measurements: Voltage, current, power and energy; Practice: Demo mode available; Report: Graph and trials in a PDF"}]}</script>
+<!-- /generated:seo-head -->
+<style id="seo-facts-styles">.seo-facts dl { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; } .seo-facts dl > div { min-width: 10rem; } .seo-facts dt { font-weight: 700; } .seo-facts dd { margin: 0; } .language-toggle a { text-decoration: none; }</style>
+</head>
+<body class="landing-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <a class="brand-link" href="#top" aria-label="Project Wind">
+        <span class="brand-copy">
+          <span class="brand-title">Project Wind</span>
+          <span class="brand-subtitle">AI in de Klas · Robbe Wulgaert</span>
+        </span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <div class="nav-bookmarks">
+          <a href="#werking">Assignment</a>
+          <a href="#leerlijn">Learning path</a>
+          <a href="#leerkrachten">Teachers</a>
+        </div>
+        <div class="nav-actions">
+          <div class="language-toggle" role="group" aria-label="Language selection">
+            <a href="./" data-language-choice="nl">NL</a>
+            <a href="en.html" data-language-choice="en" class="is-active" aria-current="page">ENG</a>
+          </div>
+          <a class="btn btn-secondary" href="evaluatie.html">Evaluation</a>
+          <a class="btn btn-primary" href="platform.html">Start platform</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="landing-hero" id="top" aria-label="Project Wind">
+      <div class="hero-content">
+        <p class="section-kicker">Project Wind</p>
+        <h1>Investigate energy with your own wind turbine.</h1>
+        <p class="hero-lead">The Wind Project has students build a wind turbine and use a micro:bit to investigate the electrical energy it generates.</p>
+        <div class="hero-actions" aria-label="Key actions">
+          <a class="btn btn-primary" href="platform.html">Start platform</a>
+          <a class="btn btn-secondary" href="#werking">View the assignment</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section landing-intro" id="werking">
+      <p class="section-kicker">How does it work?</p>
+      <h2 class="section-title">Build a turbine and generate energy yourself</h2>
+      <p class="section-lead">
+        The assignment guides students through the same steps as a small investigation: predict, build, calibrate, measure, compare and conclude. The app runs as a normal website and works with WebSerial in Chrome or Edge. No installation, no student accounts.
+      </p>
+
+      <div class="steps">
+        <article class="step-card">
+          <div class="step-number">1</div>
+          <h3 class="card-title">Predict</h3>
+          <p class="card-copy">
+            Students formulate a research question and a hypothesis. 
+          </p>
+        </article>
+        <article class="step-card">
+          <div class="step-number">2</div>
+          <h3 class="card-title">Measure</h3>
+          <p class="card-copy">
+            The micro:bit sends live data to the browser. The app shows voltage, current, power and energy.
+          </p>
+        </article>
+        <article class="step-card">
+          <div class="step-number">3</div>
+          <h3 class="card-title">Compare</h3>
+          <p class="card-copy">
+            Multiple trials come together in one graph and in a PDF report that students can submit.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section media-section" aria-label="Setup">
+      <div class="split">
+        <article class="audience-card">
+          <p class="section-kicker">The setup</p>
+          <h2 class="section-title">A concrete link between technology and data.</h2>
+          <p class="section-lead">
+            The wind turbine becomes a generator. The micro:bit reads voltage and current, after which the browser calculates how much power and energy the setup produces.
+          </p>
+          <ul class="bullet-list">
+            <li>Works with a micro:bit and a simple measurement setup.</li>
+            <li>Has a demo mode for explanation, preparation or devices without hardware.</li>
+            <li>Uses local libraries for charts and PDF export.</li>
+          </ul>
+        </article>
+
+        <figure class="schematic-frame">
+          <img src="media/schema_tinkercad.png" alt="Micro:bit diagram for the wind turbine measurement" />
+          <figcaption>Diagram of the measurement setup with micro:bit and resistor.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="leren">
+      <p class="section-kicker">What will you learn?</p>
+      <h2 class="section-title">STEaM in one compact assignment.</h2>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon">01</div>
+          <h3 class="card-title">Measuring with sensors</h3>
+          <p class="card-copy">
+            Students see how the turbine generates energy, how the micro:bit measures and how that data is visualised. 
+          </p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">02</div>
+          <h3 class="card-title">Voltage and current</h3>
+          <p class="card-copy">
+            We visualise both concepts through graphs and connect them to a familiar case: charging your smartphone. 
+          </p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">03</div>
+          <h3 class="card-title">Power and energy</h3>
+          <p class="card-copy">
+            The app makes visible what <code>P = V * I</code> en <code>E = som(P * dt)</code> mean.
+          </p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">04</div>
+          <h3 class="card-title">Investigating</h3>
+          <p class="card-copy">
+            Students compare trials and write a conclusion based on data.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section curriculum-section" id="leerlijn">
+      <!-- generated:seo-facts -->
+<section class="seo-facts" aria-label="Project facts"><dl><div><dt>Measurements</dt><dd>Voltage, current, power and energy</dd></div><div><dt>Practice</dt><dd>Demo mode available</dd></div><div><dt>Report</dt><dd>Graph and trials in a PDF</dd></div></dl></section>
+<!-- /generated:seo-facts -->
+      <!-- generated:heading -->
+      <p class="section-kicker">Place in the learning path</p>
+      <h2 class="section-title">From platforms to projects.</h2>
+      <p class="section-lead">The platforms build computational thinking. The projects use that thinking in a cross-curricular assignment in which students build, measure, test and conclude.</p>
+      <!-- /generated:heading -->
+
+      <!-- generated:tree -->
+      <div class="family-tree" aria-label="Learning path of platforms and projects">
+        <div class="tree-root">
+          <a class="tree-node root" href="https://www.aiindeklas.be" target="_blank" rel="noopener">
+            <strong>Learning computational thinking</strong>
+            <span>from blocks to code, from code to research</span>
+          </a>
+        </div>
+        <div class="tree-branches">
+          <div class="tree-branch">
+            <div class="branch-title">Platforms</div>
+            <div class="tree-stack">
+              <a class="tree-node" href="https://robbew.github.io/Blockly/" target="_blank" rel="noopener">
+                <strong>Blockly</strong>
+                <span>visual step-by-step thinking.</span>
+              </a>
+              <a class="tree-node" href="https://robbew.github.io/jsindeklas/" target="_blank" rel="noopener">
+                <strong>JavaScript</strong>
+                <span>logic in real code.</span>
+              </a>
+              <a class="tree-node" href="https://robbew.github.io/htmlindeklas/" target="_blank" rel="noopener">
+                <strong>HTML</strong>
+                <span>structuring webpages.</span>
+              </a>
+              <div class="delphi-dodona-pair" aria-label="Dodona and Delphi">
+                <a class="tree-node dodona" href="https://dodona.be/nl/courses/2641/" target="_blank" rel="noopener">
+                  <strong>Dodona</strong>
+                  <span>Python in the Classroom with tracking.</span>
+                </a>
+                <a class="tree-node" href="https://robbew.github.io/delphi/" target="_blank" rel="noopener">
+                  <strong>Delphi</strong>
+                  <span>Practice Python in the browser.</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="tree-branch">
+            <div class="branch-title">STEaM projects</div>
+            <div class="tree-stack">
+              <a class="tree-node" href="https://robbew.github.io/smartplants/" target="_blank" rel="noopener">
+                <strong>Smart Plants</strong>
+                <span>Arduino, soil moisture, calibration and data.</span>
+              </a>
+              <a class="tree-node" href="https://robbew.github.io/robothand/" target="_blank" rel="noopener">
+                <strong>Robotic hand</strong>
+                <span>Arduino, sensors, servos and movement.</span>
+              </a>
+              <a class="tree-node current" href="https://robbew.github.io/projectwind/" target="_blank" rel="noopener" aria-current="page">
+                <strong>Wind</strong>
+                <span>Micro:bit, energy, voltage and current.</span>
+              </a>
+              <a class="tree-node" href="https://robbew.github.io/slimme_vuilnisbak/" target="_blank" rel="noopener">
+                <strong>Smart bin</strong>
+                <span>AI, image recognition, data and microcontrollers.</span>
+              </a>
+              <a class="tree-node" href="https://robbew.github.io/aiindeklas/zelflerende-games/" target="_blank" rel="noopener">
+                <strong>Self-learning games</strong>
+                <span>Getting started with machine learning</span>
+              </a>
+              <a class="tree-node" href="https://robbew.github.io/projectfijnstof/" target="_blank" rel="noopener">
+                <strong>Particulate matter</strong>
+                <span>Arduino, air quality, data and poster session.</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /generated:tree -->
+    </section>
+
+    <section class="section" id="leerkrachten">
+      <article class="audience-card">
+        <p class="section-kicker">For teachers</p>
+        <h2 class="section-title">Ready to use in class.</h2>
+        <p class="section-lead">
+          The assignment is made for students around 13-14 years old. The interface helps them step by step without pulling attention away from the physical wind turbine.
+        </p>
+        <ul class="bullet-list">
+          <li>Suitable for short research moments within Computer Science.</li>
+          <li>Usable with real hardware or as a whole-class demo.</li>
+          <li>PDF export bundles hypothesis, trials, graph, conclusion and reflection.</li>
+          <li>Adaptable by teachers comfortable with files and GitHub Pages.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section" id="privacy-license">
+      <h2 class="section-title">Privacy and licence</h2>
+      <div class="privacy-license-list">
+        <details class="feature-card privacy-license-details">
+          <summary>Privacy</summary>
+          <div class="privacy-license-content">
+            <p class="card-copy">This project does not use its own analytics or advertising cookies. Input, progress and measurement data are processed in the browser and may be stored locally on the device. A download or export occurs only when the user initiates it. Connected hardware is accessed only after permission is given in the browser. GitHub Pages logs visitors’ IP addresses for security purposes; external services are governed by their provider’s privacy policy.</p>
+            <p class="card-copy"><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">Read how GitHub Pages processes technical visitor data.</a></p>
+          </div>
+        </details>
+        <details class="feature-card privacy-license-details">
+          <summary>License</summary>
+          <div class="privacy-license-content">
+            <p class="card-copy">Original project material by Robbe Wulgaert may be used, copied and adapted free of charge for education, provided that ‘Robbe Wulgaert – AI in de Klas’ is clearly displayed, where reasonably practical with a link to the original project. Commercial sale, paid distribution, sublicensing or repackaging as a commercial product is not permitted without prior written permission. Other uses outside education also require prior written permission. Third-party components remain subject to their own licences.</p>
+            <p class="card-copy"><a href="LICENSE.md">Read the full licence terms.</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Get started">
+      <div class="cta-band">
+        <div>
+          <h2>Open the research platform.</h2>
+          <p>
+            Start measuring, test the demo mode or let students compare and report their trials.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="platform.html">Start platform</a>
+          <a class="btn btn-secondary" href="#leerkrachten">For teachers</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-title">Project Wind</div>
+        <p>
+          Author: Robbe Wulgaert · AI in de Klas · robbewulgaert.be<br />
+          © 2026 Robbe Wulgaert. Educational use with attribution; no commercial distribution.
+        </p>
+      </div>
+
+      <div class="footer-links" aria-label="Footer links">
+        <a href="#privacy-license">Privacy and licence</a>
+        <a href="https://www.robbewulgaert.be">robbewulgaert.be</a>
+        <a href="https://www.aiindeklas.be">AI in de Klas</a>
+        <a href="platform.html">Research platform</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+    if (menuButton && navLinks) {
+      const setMenuOpen = (isOpen, restoreFocus = false, focusFirstLink = false) => {
+        navLinks.classList.toggle("is-open", isOpen);
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+        const isEnglish = document.documentElement.lang.startsWith("en");
+        menuButton.setAttribute("aria-label", isOpen
+          ? (isEnglish ? "Close navigation menu" : "Navigatiemenu sluiten")
+          : (isEnglish ? "Open navigation menu" : "Navigatiemenu openen"));
+        if (focusFirstLink && isOpen) navLinks.querySelector("a")?.focus();
+        if (!isOpen && restoreFocus) menuButton.focus();
+      };
+
+      menuButton.addEventListener("click", () => {
+        setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true", false, true);
+      });
+
+      navLinks.addEventListener("click", (event) => {
+        if (event.target instanceof HTMLAnchorElement) setMenuOpen(false);
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+          setMenuOpen(false, true);
+        }
+      });
+
+      document.addEventListener("click", (event) => {
+        if (menuButton.getAttribute("aria-expanded") !== "true") return;
+        if (!menuButton.contains(event.target) && !navLinks.contains(event.target)) setMenuOpen(false);
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.matchMedia("(min-width: 761px)").matches) setMenuOpen(false);
+      });
+    }
+  </script>
+<script id="language-toggle-script">
+(() => {
+  const LANGUAGE_KEY = "aiindeklas:index-language";
+  const TRANSLATIONS = {
+  "Belangrijke acties": "Key actions",
+  "Hoe werkt het?": "How does it work?",
+  "Start": "Get started",
+  "Footerlinks": "Footer links",
+  "Navigatie openen": "Open navigation",
+  "Projectopstelling": "Project setup",
+  "PDF-export": "PDF export",
+  "Formularium": "Reference sheet",
+  "Micro:bit schema voor de windmolenmeting": "Micro:bit diagram for the wind turbine measurement",
+  // generated:translations
+  "Plaats in de leerlijn": "Place in the learning path",
+  "Van platformen naar projecten.": "From platforms to projects.",
+  "De platformen bouwen het computationeel denken op. De projecten gebruiken dat denken in een vakoverschrijdende opdracht waarin leerlingen bouwen, meten, testen en besluiten.": "The platforms build computational thinking. The projects use that thinking in a cross-curricular assignment in which students build, measure, test and conclude.",
+  "Leerlijn van platformen en projecten": "Learning path of platforms and projects",
+  "Leren computationeel denken": "Learning computational thinking",
+  "van blokken naar code, van code naar onderzoek": "from blocks to code, from code to research",
+  "Blockly": "Blockly",
+  "visueel denken in stappen.": "visual step-by-step thinking.",
+  "JavaScript": "JavaScript",
+  "logica in echte code.": "logic in real code.",
+  "HTML": "HTML",
+  "webpagina's structureren.": "structuring webpages.",
+  "Dodona": "Dodona",
+  "Python in de Klas met opvolging.": "Python in the Classroom with tracking.",
+  "Delphi": "Delphi",
+  "Python oefenen in de browser.": "Practice Python in the browser.",
+  "Smart Plants": "Smart Plants",
+  "Arduino, bodemvochtigheid, kalibratie en data.": "Arduino, soil moisture, calibration and data.",
+  "Robothand": "Robotic hand",
+  "Arduino, sensoren, servo's en beweging.": "Arduino, sensors, servos and movement.",
+  "Wind": "Wind",
+  "Micro:bit, energie, spanning en stroom.": "Micro:bit, energy, voltage and current.",
+  "Slimme vuilnisbak": "Smart bin",
+  "AI, beeldherkenning, data en microcontrollers.": "AI, image recognition, data and microcontrollers.",
+  "Zelflerende games": "Self-learning games",
+  "Aan de slag met machine learning": "Getting started with machine learning",
+  "Fijnstof": "Particulate matter",
+  "Arduino, luchtkwaliteit, data en postersessie.": "Arduino, air quality, data and poster session.",
+  "Platformen": "Platforms",
+  "STEaM-projecten": "STEaM projects",
+  "Dodona en Delphi": "Dodona and Delphi",
+  // /generated:translations
+  "Privacy en licentie": "Privacy and licence",
+  "Dit project gebruikt geen eigen analytics of advertentiecookies. Invoer, voortgang en meetgegevens worden in de browser verwerkt en kunnen lokaal op het toestel worden bewaard. Een download of export gebeurt alleen wanneer de gebruiker die zelf start. Toegang tot aangesloten hardware gebeurt alleen na toestemming in de browser. GitHub Pages registreert het IP-adres van bezoekers voor beveiligingsdoeleinden; externe diensten vallen onder het privacybeleid van hun aanbieder.": "This project does not use its own analytics or advertising cookies. Input, progress and measurement data are processed in the browser and may be stored locally on the device. A download or export occurs only when the user initiates it. Connected hardware is accessed only after permission is given in the browser. GitHub Pages logs visitors’ IP addresses for security purposes; external services are governed by their provider’s privacy policy.",
+  "Lees hoe GitHub Pages technische bezoekgegevens verwerkt.": "Read how GitHub Pages processes technical visitor data.",
+  "Educatief gebruik met naamsvermelding": "Educational use with attribution",
+  "Het oorspronkelijke projectmateriaal van Robbe Wulgaert mag gratis worden gebruikt, gekopieerd en aangepast voor onderwijs, op voorwaarde dat “Robbe Wulgaert – AI in de Klas” duidelijk zichtbaar wordt vermeld, waar redelijkerwijs mogelijk met een link naar het oorspronkelijke project. Commerciële verkoop, betaalde verspreiding, sublicentiëring of herverpakking als commercieel product is niet toegestaan zonder voorafgaande schriftelijke toestemming. Voor ander gebruik buiten onderwijs is ook voorafgaande schriftelijke toestemming nodig. Componenten van derden blijven onder hun eigen licenties vallen.": "Original project material by Robbe Wulgaert may be used, copied and adapted free of charge for education, provided that ‘Robbe Wulgaert – AI in de Klas’ is clearly displayed, where reasonably practical with a link to the original project. Commercial sale, paid distribution, sublicensing or repackaging as a commercial product is not permitted without prior written permission. Other uses outside education also require prior written permission. Third-party components remain subject to their own licences.",
+  "Lees de volledige licentievoorwaarden.": "Read the full licence terms.",
+  "© 2026 Robbe Wulgaert. Educatief gebruik met naamsvermelding; geen commerciële verspreiding.": "© 2026 Robbe Wulgaert. Educational use with attribution; no commercial distribution.",
+  "Spring naar inhoud": "Skip to content",
+  "Spring naar hoofdinhoud": "Skip to main content",
+  "Hoofdnavigatie": "Main navigation",
+  "Paginaonderdelen": "Page sections",
+  "Taalkeuze": "Language selection",
+  "Navigatiemenu openen": "Open navigation menu",
+  "Navigatiemenu sluiten": "Close navigation menu",
+  "Evaluatie": "Evaluation",
+  "Opdracht": "Assignment",
+  "Werking": "How it works",
+  "Wat leer je?": "What will you learn?",
+  "Onderdelen": "Components",
+  "Familie": "Family",
+  "Voor leerkrachten": "For teachers",
+  "Leerkrachten": "Teachers",
+  "Leerlijn": "Learning path",
+  "Benodigdheden": "Materials",
+  "Privacy": "Privacy",
+  "Opstelling": "Setup",
+  "Gebruik": "Use",
+  "README": "README",
+  "Platform": "Platform",
+  "Pythia": "Pythia",
+  "Start leerplatform": "Start learning platform",
+  "Start platform": "Start platform",
+  "Menu": "Menu",
+  "Bekijk de opdracht": "View the assignment",
+  "Lees README": "Read README",
+  "Leerplatform": "Learning platform",
+  "Onderzoeksplatform": "Research platform",
+  "Oefeningmaker": "Exercise builder",
+  "Open oefeningmaker": "Open exercise builder",
+  "Slimme Vuilnisbak": "Smart Bin",
+  "Geen installatie of leerlingenaccount.": "No installation or student account.",
+  "Lokale bibliotheken voor grafieken en PDF-export.": "Local libraries for charts and PDF export.",
+  "Geschikt voor GitHub Pages.": "Suitable for GitHub Pages.",
+  "robbewulgaert.be": "robbewulgaert.be",
+  "AI in de Klas": "AI in de Klas",
+  "Auteur: Robbe Wulgaert · AI in de Klas · robbewulgaert.be": "Author: Robbe Wulgaert · AI in de Klas · robbewulgaert.be",
+  "Auteur: Robbe Wulgaert · AI in de Klas · robbewulgaert.be · © 2026 Robbe Wulgaert.": "Author: Robbe Wulgaert · AI in de Klas · robbewulgaert.be · © 2026 Robbe Wulgaert.",
+  "Robbe Wulgaert, AI in de Klas, robbewulgaert.be": "Robbe Wulgaert, AI in de Klas, robbewulgaert.be",
+  "Licentie": "License",
+  "Third-party notices": "Third-party notices",
+  "Contact": "Contact",
+  "Project Wind": "Project Wind",
+  "Onderzoek energie met je eigen windmolen.": "Investigate energy with your own wind turbine.",
+  "Bouw, meet en vergelijk. Leerlingen leren hoe een windmolen elektrische energie opwekt en gebruiken de micro:bit om spanning, stroom, vermogen en energie te onderzoeken.": "Build, measure and compare. Students learn how a wind turbine generates electrical energy and use the micro:bit to investigate voltage, current, power and energy.",
+  "Bouw een molen en genereer zelf energie": "Build a turbine and generate energy yourself",
+  "De opdracht begeleidt leerlingen door dezelfde stappen als een klein onderzoek: voorspellen, bouwen, kalibreren, meten, vergelijken en besluiten. De app draait als gewone website en werkt met WebSerial in Chrome of Edge. Geen installatie, geen leerlingenaccounts.": "The assignment guides students through the same steps as a small investigation: predict, build, calibrate, measure, compare and conclude. The app runs as a normal website and works with WebSerial in Chrome or Edge. No installation, no student accounts.",
+  "Voorspel": "Predict",
+  "Leerlingen formuleren een onderzoeksvraag en een hypothese.": "Students formulate a research question and a hypothesis.",
+  "Meet": "Measure",
+  "De micro:bit stuurt live data naar de browser. De app toont spanning, stroom, vermogen en energie.": "The micro:bit sends live data to the browser. The app shows voltage, current, power and energy.",
+  "Vergelijk": "Compare",
+  "Meerdere proeven komen samen in één grafiek en in een PDF-rapport dat leerlingen kunnen indienen.": "Multiple trials come together in one graph and in a PDF report that students can submit.",
+  "De opstelling": "The setup",
+  "Een concrete brug tussen techniek en data.": "A concrete link between technology and data.",
+  "De windmolen wordt een generator. De micro:bit leest de spanning en stroom uit, waarna de browser berekent hoeveel vermogen en energie de opstelling oplevert.": "The wind turbine becomes a generator. The micro:bit reads voltage and current, after which the browser calculates how much power and energy the setup produces.",
+  "Werkt met een micro:bit en een eenvoudige meetopstelling.": "Works with a micro:bit and a simple measurement setup.",
+  "Heeft een demomodus voor uitleg, voorbereiding of toestellen zonder hardware.": "Has a demo mode for explanation, preparation or devices without hardware.",
+  "Gebruikt lokale bibliotheken voor grafieken en PDF-export.": "Uses local libraries for charts and PDF export.",
+  "Schema van de meetopstelling met micro:bit en weerstand.": "Diagram of the measurement setup with micro:bit and resistor.",
+  "STEaM in één compacte opdracht.": "STEaM in one compact assignment.",
+  "Meten met sensoren": "Measuring with sensors",
+  "Leerlingen zien hoe de molen energie genereert, de micro:bit meet en hoe deze data gevisualiseerd wordt.": "Students see how the turbine generates energy, how the micro:bit measures and how that data is visualised.",
+  "Spanning en stroom": "Voltage and current",
+  "We visualiseren beide begrippen via grafieken en koppelen dit aan een gekende casus: het opladen van jouw smartphone.": "We visualise both concepts through graphs and connect them to a familiar case: charging your smartphone.",
+  "Vermogen en energie": "Power and energy",
+  "De app maakt zichtbaar wat": "The app makes visible what",
+  "betekenen.": "mean.",
+  "Onderzoeken": "Investigating",
+  "Leerlingen vergelijken proeven en schrijven een besluit op basis van data.": "Students compare trials and write a conclusion based on data.",
+  "Snel inzetbaar in de klas.": "Ready to use in class.",
+  "De opdracht is gemaakt voor leerlingen van ongeveer 13-14 jaar oud. De interface helpt leerlingen stap voor stap zonder van de fysieke windmolen weg te trekken.": "The assignment is made for students around 13-14 years old. The interface helps them step by step without pulling attention away from the physical wind turbine.",
+  "Geschikt voor korte onderzoeksmomenten binnen Informaticawetenschappen.": "Suitable for short research moments within Computer Science.",
+  "Bruikbaar met echte hardware of als klassikale demo.": "Usable with real hardware or as a whole-class demo.",
+  "PDF-export bundelt hypothese, proeven, grafiek, besluit en reflectie.": "PDF export bundles hypothesis, trials, graph, conclusion and reflection.",
+  "Aanpasbaar door leerkrachten die vlot met bestanden en GitHub Pages werken.": "Adaptable by teachers comfortable with files and GitHub Pages.",
+  "Open het onderzoeksplatform.": "Open the research platform.",
+  "Start de meting, test de demomodus of laat leerlingen hun proeven vergelijken en rapporteren.": "Start measuring, test the demo mode or let students compare and report their trials."
+};
+  const META = {
+  "title": "Project Wind",
+  "description": "Project Wind is a lightweight browser environment for wind turbine research with micro:bit, live measurements and PDF export, without installation or student accounts."
+};
+  const SKIP_TAGS = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEXTAREA", "INPUT", "SELECT", "OPTION"]);
+  const TEXT_NODES = [];
+  const ATTR_NODES = [];
+  let originalTitle = document.title;
+  let originalDescription = null;
+  const normalize = (value) => String(value || "").replace(/\s+/g, " ").trim();
+  function preserveOuterWhitespace(original, translated) {
+    const start = original.match(/^\s*/)?.[0] || "";
+    const end = original.match(/\s*$/)?.[0] || "";
+    return start + translated + end;
+  }
+  function collectTextNodes() {
+    if (TEXT_NODES.length) return;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const parent = node.parentElement;
+        if (!parent || SKIP_TAGS.has(parent.tagName)) return NodeFilter.FILTER_REJECT;
+        return normalize(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      TEXT_NODES.push({ node, original: node.nodeValue, key: normalize(node.nodeValue) });
+    }
+  }
+  function collectAttributes() {
+    if (ATTR_NODES.length) return;
+    document.querySelectorAll("[aria-label], [alt], [title], [placeholder]").forEach((element) => {
+      ["aria-label", "alt", "title", "placeholder"].forEach((attr) => {
+        if (element.hasAttribute(attr)) {
+          const original = element.getAttribute(attr);
+          ATTR_NODES.push({ element, attr, original, key: normalize(original) });
+        }
+      });
+    });
+  }
+  function setLanguage(language) {
+    const useEnglish = language === "en";
+    collectTextNodes();
+    collectAttributes();
+    TEXT_NODES.forEach((entry) => {
+      const translated = TRANSLATIONS[entry.key];
+      entry.node.nodeValue = useEnglish && translated ? preserveOuterWhitespace(entry.original, translated) : entry.original;
+    });
+    ATTR_NODES.forEach((entry) => {
+      const translated = TRANSLATIONS[entry.key];
+      entry.element.setAttribute(entry.attr, useEnglish && translated ? translated : entry.original);
+    });
+    document.documentElement.lang = useEnglish ? "en" : "nl-BE";
+    document.title = useEnglish && META.title ? META.title : originalTitle;
+    const description = document.querySelector('meta[name="description"]');
+    if (description) {
+      if (originalDescription === null) originalDescription = description.getAttribute("content") || "";
+      description.setAttribute("content", useEnglish && META.description ? META.description : originalDescription);
+    }
+    document.querySelectorAll("[data-language-choice]").forEach((button) => {
+      const isActive = button.dataset.languageChoice === (useEnglish ? "en" : "nl");
+      button.classList.toggle("is-active", isActive);
+      if (isActive) button.setAttribute("aria-current", "page"); else button.removeAttribute("aria-current");
+    });
+    try { localStorage.setItem(LANGUAGE_KEY, useEnglish ? "en" : "nl"); } catch (error) {}
+  }
+  function initLanguageToggle() {
+    try { localStorage.setItem(LANGUAGE_KEY, "en"); } catch (error) {}
+    document.dispatchEvent(new CustomEvent("landing:language-ready"));
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initLanguageToggle);
+  else initLanguageToggle();
+})();
+</script>
+</body>
+</html>
