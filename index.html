@@ -13,7 +13,8 @@
   <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=ff7968036640">
   <link rel="shortcut icon" type="image/png" sizes="64x64" href="./favicon.png?v=ff7968036640">
   <!-- /generated:favicon -->
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="tokens.css?v=20261130-1" />
+<link rel="stylesheet" href="style.css?v=20261130-5" />
   <style>@media (max-width: 980px) { .split { grid-template-columns: minmax(0, 1fr); } .cta-band > div { min-width: 0; } h1, h2 { overflow-wrap: anywhere; } }</style>
   <style id="language-toggle-styles">
 .language-toggle {
@@ -22,7 +23,7 @@
   gap: 4px;
   border: 1px solid rgba(82, 0, 255, 0.22);
   border-radius: 999px;
-  background: #fff;
+  background: var(--surface);
   padding: 4px;
   box-shadow: 0 10px 24px rgba(82, 0, 255, 0.08);
 }
@@ -33,20 +34,16 @@
   border-radius: 999px;
   padding: 8px 10px;
   background: transparent;
-  color: var(--muted, var(--delphi-muted, #625b70));
+  color: var(--muted);
   font: inherit;
   font-size: 0.86rem;
   font-weight: 900;
   cursor: pointer;
 }
 .language-toggle a.is-active {
-  background: var(--brand, var(--brand-purple, var(--delphi-blue, #5200FF)));
-  color: #fff;
+  background: var(--brand);
+  color: var(--surface);
   box-shadow: 0 10px 22px rgba(82, 0, 255, 0.20);
-}
-.language-toggle a:focus-visible {
-  outline: 3px solid rgba(61, 255, 208, 0.75);
-  outline-offset: 2px;
 }
 </style>
 <!-- generated:seo-head -->
@@ -72,8 +69,10 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://robbew.github.io/projectwind/#webpage","url":"https://robbew.github.io/projectwind/","name":"Project Wind","description":"Project Wind laat leerlingen een windmolen bouwen en met een micro:bit onderzoeken hoeveel elektrische energie die opwekt.","inLanguage":"nl-BE","about":{"@id":"https://robbew.github.io/projectwind/#resource"},"mainEntity":{"@id":"https://robbew.github.io/projectwind/#resource"}},{"@type":"Person","@id":"https://robbew.github.io/aiindeklas/#robbe-wulgaert","name":"Robbe Wulgaert","url":"https://robbew.github.io/aiindeklas/"},{"@type":["CreativeWork","LearningResource"],"@id":"https://robbew.github.io/projectwind/#resource","name":"Project Wind","description":"Project Wind laat leerlingen een windmolen bouwen en met een micro:bit onderzoeken hoeveel elektrische energie die opwekt.","url":"https://robbew.github.io/projectwind/","creator":{"@id":"https://robbew.github.io/aiindeklas/#robbe-wulgaert"},"license":"https://robbew.github.io/projectwind/LICENSE.md","inLanguage":"nl-BE","teaches":["Elektrische grootheden meten","Proeven vergelijken en besluiten"],"abstract":"Metingen: Spanning, stroom, vermogen en energie; Oefenen: Demomodus beschikbaar; Rapport: Grafiek en proeven in PDF"}]}</script>
 <!-- /generated:seo-head -->
 <style id="seo-facts-styles">.seo-facts dl { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; } .seo-facts dl > div { min-width: 10rem; } .seo-facts dt { font-weight: 700; } .seo-facts dd { margin: 0; } .language-toggle a { text-decoration: none; }</style>
+<link rel="stylesheet" href="launch.css?v=20261130-3" />
 </head>
 <body class="landing-page">
+<script src="launch.js?v=20261130-3"></script>
   <a class="skip-link" href="#main">Spring naar inhoud</a>
 
   <header class="site-header">

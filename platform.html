@@ -12,11 +12,12 @@
     Copyright (c) 2026 Robbe Wulgaert
     Citeer/vermeld als: Robbe Wulgaert, AI in de Klas, robbewulgaert.be
   -->
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="tokens.css?v=20261130-1" />
+  <link rel="stylesheet" href="style.css?v=20261130-5" />
   <script src="vendor/chart.umd.min.js" defer></script>
   <script src="vendor/jspdf.umd.min.js" defer></script>
   <script src="vendor/jspdf.plugin.autotable.min.js" defer></script>
-  <script src="script.js?v=20260516-2" defer></script>
+  <script src="script.js?v=20261130-2" defer></script>
   <style id="platform-language-toggle-styles">
 .language-toggle {
   display: inline-flex;
@@ -24,7 +25,7 @@
   gap: 4px;
   border: 1px solid rgba(82, 0, 255, 0.22);
   border-radius: 999px;
-  background: #fff;
+  background: var(--surface);
   padding: 4px;
   box-shadow: 0 10px 24px rgba(82, 0, 255, 0.08);
 }
@@ -35,20 +36,16 @@
   border-radius: 999px;
   padding: 7px 10px;
   background: transparent;
-  color: var(--muted, #625b70);
+  color: var(--muted);
   font: inherit;
   font-size: 0.84rem;
   font-weight: 900;
   cursor: pointer;
 }
 .language-toggle button.is-active {
-  background: var(--brand, var(--brand-purple, var(--primary, #5200FF)));
-  color: #fff;
+  background: var(--brand);
+  color: var(--surface);
   box-shadow: 0 10px 22px rgba(82, 0, 255, 0.20);
-}
-.language-toggle button:focus-visible {
-  outline: 3px solid rgba(61, 255, 208, 0.75);
-  outline-offset: 2px;
 }
 .header-actions .language-toggle,
 .toolbar .language-toggle,
@@ -61,12 +58,6 @@
 </style>
 <style id="platform-header-style">
 :root {
-  --platform-brand: #5200FF;
-  --platform-brand-dark: #3700B3;
-  --platform-aqua: #3DFFD0;
-  --platform-ink: #160033;
-  --platform-muted: #625b70;
-  --platform-line: #E2DDEA;
   --platform-shadow: 0 10px 26px rgba(26, 34, 76, 0.06);
   --platform-strong-shadow: 0 16px 30px rgba(82, 0, 255, 0.22);
 }
@@ -96,14 +87,14 @@ body > header:not(.site-header):not(.app-header):not(.topbar) {
   gap: 14px;
 }
 .app-page .app-header h1 {
-  color: var(--platform-ink);
+  color: var(--ink);
   font-size: clamp(1.35rem, 2vw, 1.8rem);
   line-height: 1.08;
   letter-spacing: 0;
 }
 .app-page .app-header .eyebrow {
   margin: 0 0 5px;
-  color: var(--platform-brand);
+  color: var(--brand);
   font-size: 0.78rem;
   font-weight: 900;
   letter-spacing: 0;
@@ -112,11 +103,11 @@ body > header:not(.site-header):not(.app-header):not(.topbar) {
 .ai-brand,
 .brand,
 .opdracht strong {
-  color: var(--platform-ink);
+  color: var(--ink);
 }
 .ai-brand a,
 .brand .title {
-  color: var(--platform-brand);
+  color: var(--brand);
   text-decoration: none;
 }
 .app-page .header-actions,
@@ -145,7 +136,7 @@ header .app-actions .btn {
   border-radius: 999px;
   padding: 10px 16px;
   background: #ffffff;
-  color: var(--platform-brand-dark);
+  color: var(--brand-dark);
   font: inherit;
   font-weight: 900;
   line-height: 1;
@@ -159,8 +150,8 @@ header .app-actions .btn {
 .topbar .toolbar > button.is-primary,
 header .app-actions .btn.primary,
 header .app-actions #btn-pdf {
-  border-color: var(--platform-brand);
-  background: var(--platform-brand);
+  border-color: var(--brand);
+  background: var(--brand);
   color: #ffffff;
   box-shadow: var(--platform-strong-shadow);
 }
@@ -176,8 +167,8 @@ header .app-actions .btn:hover {
 .app-page .header-actions .primary-button:hover,
 header .app-actions .btn.primary:hover,
 header .app-actions #btn-pdf:hover {
-  background: var(--platform-brand-dark);
-  border-color: var(--platform-brand-dark);
+  background: var(--brand-dark);
+  border-color: var(--brand-dark);
 }
 .language-toggle {
   min-height: 42px;
@@ -191,7 +182,7 @@ header .app-actions #btn-pdf:hover {
   font-weight: 900 !important;
 }
 .language-toggle button.is-active {
-  background: var(--platform-brand) !important;
+  background: var(--brand) !important;
   color: #ffffff !important;
   box-shadow: 0 10px 22px rgba(82, 0, 255, 0.20) !important;
 }
@@ -201,7 +192,7 @@ header .app-actions #btn-pdf:hover {
   border-radius: 999px;
   padding: 9px 14px;
   background: #ffffff;
-  color: var(--platform-brand-dark);
+  color: var(--brand-dark);
   font-weight: 900;
   white-space: nowrap;
   box-shadow: var(--platform-shadow);
@@ -221,11 +212,11 @@ body > header .tab {
   border-radius: 999px;
   padding: 8px 14px;
   background: transparent;
-  color: var(--platform-brand-dark);
+  color: var(--brand-dark);
   font-weight: 900;
 }
 body > header .tab.active {
-  background: var(--platform-brand);
+  background: var(--brand);
   color: #ffffff;
   box-shadow: 0 10px 22px rgba(82, 0, 255, 0.20);
 }
@@ -298,8 +289,11 @@ body > header .tab.active {
   }
 }
 </style>
+<link rel="stylesheet" href="launch.css?v=20261130-3" />
 </head>
 <body class="app-page">
+<script src="launch.js?v=20261130-3" data-language-key="aiindeklas:index-language"></script>
+<a class="skip-link" href="#main">Spring naar inhoud</a>
   <header class="app-header project-header">
     <div class="project-title">
       <p class="eyebrow">Project Wind</p>
@@ -316,10 +310,11 @@ body > header .tab.active {
       <button id="btn-schema" class="secondary-button" type="button">Schema</button>
       <button id="btn-help" class="secondary-button" type="button">Hulp</button>
       <span id="connection-status" class="status-pill">Niet verbonden</span>
+      <span id="connect-loader" class="wind-loader" role="status"></span>
     </div>
   </header>
 
-  <main class="app-shell">
+  <main id="main" class="app-shell">
     <section id="compatibility-notice" class="notice hidden" aria-live="polite"></section>
 
     <nav class="workflow-nav" aria-label="Onderzoeksstappen">
@@ -568,6 +563,7 @@ body > header .tab.active {
       </label>
       <p class="muted">De PDF neemt onderzoeksvraag, hypothese, variabelen, proeftabel, grafiek, conclusie en reflectie mee.</p>
       <div class="modal-actions">
+        <span id="report-loader" class="wind-loader" role="status"></span>
         <button type="submit" class="primary-button">Genereer PDF</button>
       </div>
     </form>
@@ -591,6 +587,9 @@ body > header .tab.active {
   const LANGUAGE_KEY = "aiindeklas:index-language";
   const TRANSLATIONS = {
   "Taalkeuze": "Language selection",
+  "Spring naar inhoud": "Skip to content",
+  "Verbinden met micro:bit": "Connecting to micro:bit",
+  "Rapport wordt opgemaakt": "Building your report",
   "Evaluatie": "Evaluation",
   "Startpagina": "Start page",
   "Platformacties": "Platform actions",

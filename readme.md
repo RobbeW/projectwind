@@ -86,8 +86,10 @@ Omzettingsverliezen, laadverliezen, motorefficiëntie en elektronica worden niet
 Website/
 |-- index.html              landingspagina
 |-- platform.html           onderzoeksplatform
+|-- tokens.css              kleuren, lettertype en timing (gedeeld)
 |-- style.css               vormgeving
 |-- script.js               metingen, grafieken en rapportage
+|-- launch.css, launch.js   openingsanimatie (windturbine)
 |-- readme.md
 |-- media/
 |   |-- landing_page_photo.jpg

@@ -1,37 +1,6 @@
 /* © 2026 Robbe Wulgaert - AI in de Klas */
 
-:root {
-  color-scheme: light;
-  --bg: #F8F7F3;
-  --surface: #FFFFFF;
-  --surface-strong: #f1ecff;
-  --text: #1D1930;
-  --muted: #625B70;
-  --line: #E2DDEA;
-  --primary: #5200FF;
-  --primary-dark: #3700B3;
-  --success: #5200FF;
-  --danger: #d0006f;
-  --warning: #ffb000;
-  --shadow: 0 12px 34px rgba(15, 23, 42, 0.08);
-  --brand: #5200FF;
-  --brand-dark: #3700B3;
-  --brand-soft: #F7F3FF;
-  --brand-softer: #F7F3FF;
-  --accent: #3DFFD0;
-  --ink: #160033;
-  --max-width: 1180px;
-  --soft-shadow: 0 18px 55px rgba(32, 20, 54, 0.1);
-  --font-body: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  --motion-fast: 150ms;
-  --motion-medium: 260ms;
-  --motion-slow: 520ms;
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --font-size-hero: clamp(2.45rem, 7vw, 5.8rem);
-  --font-size-section-title: clamp(1.8rem, 4vw, 3.25rem);
-  --font-size-lead: clamp(1.05rem, 2vw, 1.32rem);
-}
+/* Tokens live in tokens.css, which every page loads before this file. */
 
 * {
   box-sizing: border-box;
@@ -118,7 +87,6 @@ button:disabled {
 .nav-links a:focus-visible {
   color: var(--brand);
   background: var(--brand-softer);
-  outline: none;
 }
 
 .btn,
@@ -148,7 +116,7 @@ button:disabled {
 .feature-card,
 .audience-card,
 .privacy-grid .feature-card {
-  border-radius: 20px;
+  border-radius: 16px;
   box-shadow: var(--card-shadow);
 }
 
@@ -180,9 +148,9 @@ button:disabled {
 .tree-node {
   display: block;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 16px;
   padding: 18px;
-  background: #ffffff;
+  background: var(--surface);
   color: inherit;
   text-decoration: none;
   box-shadow: 0 10px 28px rgba(82, 0, 255, 0.08);
@@ -212,15 +180,17 @@ button:disabled {
 
 .tree-node.root strong,
 .tree-node.root span {
-  color: #ffffff;
+  color: var(--surface);
 }
 
 .tree-node:hover,
 .tree-node:focus-visible {
   border-color: var(--brand);
   box-shadow: 0 18px 38px rgba(82, 0, 255, 0.14);
-  outline: none;
-  transform: translateY(-2px);
+}
+
+.tree-node:hover {
+  transform: translateY(-1px);
 }
 
 .tree-branches {
@@ -307,7 +277,7 @@ button:disabled {
   border-left: 6px solid var(--brand);
   border-radius: 16px;
   padding: 16px;
-  background: #ffffff;
+  background: var(--surface);
   color: var(--muted);
   font-weight: 700;
 }
@@ -407,8 +377,8 @@ button:disabled {
 }
 
 .app-footer {
-  background: #160033;
-  color: #ffffff;
+  background: var(--ink);
+  color: var(--surface);
 }
 
 .app-header {
@@ -483,7 +453,6 @@ button:disabled {
 .nav-links a:focus-visible {
   color: var(--brand);
   background: var(--brand-softer);
-  outline: none;
 }
 
 .btn,
@@ -546,7 +515,7 @@ button:disabled {
   text-align: center;
   text-decoration: none;
   font-weight: 750;
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 
 .workflow-step.is-active,
@@ -560,7 +529,7 @@ button:disabled {
   margin-top: 1rem;
   padding: clamp(1rem, 2.5vw, 1.5rem);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow);
 }
@@ -608,9 +577,9 @@ select,
 textarea {
   width: 100%;
   border: 1px solid #cbd5e1;
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 0.68rem 0.75rem;
-  background: #ffffff;
+  background: var(--surface);
   color: var(--text);
 }
 
@@ -625,14 +594,14 @@ textarea {
 .ghost-button {
   min-height: 2.5rem;
   padding: 0.62rem 0.9rem;
-  border-radius: 8px;
+  border-radius: var(--radius);
   font-weight: 800;
   cursor: pointer;
 }
 
 .primary-button {
   background: var(--primary);
-  color: #ffffff;
+  color: var(--surface);
 }
 
 .primary-button:hover {
@@ -653,17 +622,17 @@ textarea {
 
 .success-button {
   background: var(--success);
-  color: #ffffff;
+  color: var(--surface);
 }
 
 .danger-button {
   background: var(--danger);
-  color: #ffffff;
+  color: var(--surface);
 }
 
 .ghost-button {
   border: 1px solid var(--line);
-  background: #ffffff;
+  background: var(--surface);
   color: #344154;
 }
 
@@ -674,14 +643,14 @@ textarea {
   padding: 0.35rem 0.7rem;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
+  color: var(--surface);
   font-size: 0.9rem;
   font-weight: 750;
 }
 
 .notice {
   border-left: 5px solid var(--warning);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 0.9rem 1rem;
   background: #fff7db;
   color: #4d3300;
@@ -701,7 +670,7 @@ textarea {
   grid-template-columns: auto 1fr;
   align-items: center;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 0.7rem;
   background: #fbfcfe;
   font-weight: 650;
@@ -733,9 +702,11 @@ textarea {
 
 .steam-code-help-button:hover,
 .steam-code-help-button:focus-visible {
-  background: var(--brand, var(--primary, #5200ff));
-  color: #ffffff;
-  outline: none;
+  background: var(--brand);
+  color: var(--surface);
+}
+
+.steam-code-help-button:hover {
   transform: translateY(-1px);
 }
 
@@ -746,7 +717,7 @@ textarea {
   gap: 0.9rem;
   overflow: auto;
   border: 1px solid rgba(82, 0, 255, 0.22);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 1.45rem;
   box-shadow: 0 24px 70px rgba(22, 0, 51, 0.28);
 }
@@ -760,7 +731,7 @@ textarea {
   position: absolute;
   inset: 0 0 auto;
   height: 0.45rem;
-  background: var(--brand, var(--primary, #5200ff));
+  background: var(--brand);
 }
 
 .modal.steam-code-modal h2,
@@ -769,7 +740,7 @@ textarea {
 }
 
 .modal.steam-code-modal h2 {
-  color: var(--ink, #160033);
+  color: var(--ink, var(--ink));
   font-size: 1.5rem;
   letter-spacing: 0;
 }
@@ -783,7 +754,7 @@ textarea {
   min-height: 42px;
   display: inline-flex;
   align-items: center;
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 0.72rem 0.9rem;
   background: #eee7ff;
   color: #2a0068;
@@ -793,9 +764,8 @@ textarea {
 
 .steam-code-link:hover,
 .steam-code-link:focus-visible {
-  background: var(--brand, var(--primary, #5200ff));
-  color: #ffffff;
-  outline: none;
+  background: var(--brand);
+  color: var(--surface);
 }
 
 .calibration-layout,
@@ -811,7 +781,7 @@ textarea {
   gap: 0.5rem;
   align-content: center;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 1rem;
   background: #f7fafc;
 }
@@ -832,7 +802,7 @@ textarea {
   gap: 0.15rem;
   align-content: center;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 1rem;
   background: var(--surface-strong);
 }
@@ -864,7 +834,7 @@ textarea {
   display: grid;
   gap: 0.35rem;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 0.85rem;
   background: #fbfcfe;
 }
@@ -877,9 +847,9 @@ textarea {
 .chart-panel {
   min-height: 360px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 0.75rem;
-  background: #ffffff;
+  background: var(--surface);
 }
 
 .chart-panel canvas {
@@ -897,7 +867,7 @@ textarea {
   align-content: center;
   gap: 0.4rem;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 1rem;
   background: #f8fafc;
   text-align: center;
@@ -909,7 +879,7 @@ textarea {
   height: 12rem;
   border: 2px solid #2a0068;
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--surface);
   overflow: hidden;
 }
 
@@ -929,9 +899,11 @@ textarea {
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 0%;
+  height: 100%;
   background: var(--brand);
-  transition: height var(--motion-medium) var(--ease-standard);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform var(--motion-medium) var(--ease-standard);
 }
 
 #charge-percent {
@@ -949,14 +921,14 @@ textarea {
   width: 100%;
   overflow-x: auto;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 
 table {
   width: 100%;
   min-width: 820px;
   border-collapse: collapse;
-  background: #ffffff;
+  background: var(--surface);
 }
 
 th,
@@ -997,9 +969,9 @@ th {
   width: min(680px, 100%);
   max-height: min(86vh, 900px);
   overflow: auto;
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 1.25rem;
-  background: #ffffff;
+  background: var(--surface);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
 }
 
@@ -1049,10 +1021,10 @@ th {
   top: 0.75rem;
   z-index: 100;
   transform: translateY(-160%);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 0.65rem 0.85rem;
   background: var(--ink);
-  color: #ffffff;
+  color: var(--surface);
   text-decoration: none;
   font-weight: 800;
 }
@@ -1101,9 +1073,9 @@ th {
   height: 2.6rem;
   display: grid;
   place-items: center;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--brand);
-  color: #ffffff;
+  color: var(--surface);
   font-weight: 900;
 }
 
@@ -1149,7 +1121,7 @@ th {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 0.72rem 1rem;
   text-decoration: none;
   font-weight: 900;
@@ -1159,7 +1131,7 @@ th {
 
 .btn-primary {
   background: var(--brand);
-  color: #ffffff;
+  color: var(--surface);
   box-shadow: 0 12px 28px rgba(82, 0, 255, 0.22);
 }
 
@@ -1170,7 +1142,7 @@ th {
 .btn-secondary,
 .menu-button {
   border: 1px solid rgba(82, 0, 255, 0.18);
-  background: #ffffff;
+  background: var(--surface);
   color: var(--brand-dark);
 }
 
@@ -1302,7 +1274,7 @@ th {
   width: 32px;
   height: 32px;
   border-radius: 999px;
-  background: #f7f3ff;
+  background: var(--brand-soft);
   color: var(--brand);
   font-size: 1.35rem;
   line-height: 1;
@@ -1315,9 +1287,9 @@ th {
 .feature-card,
 .audience-card {
   border: 1px solid rgba(82, 0, 255, 0.12);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 1.25rem;
-  background: #ffffff;
+  background: var(--surface);
   box-shadow: 0 10px 30px rgba(32, 20, 54, 0.06);
 }
 
@@ -1327,7 +1299,7 @@ th {
   height: 2.45rem;
   display: grid;
   place-items: center;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--brand-soft);
   color: var(--brand);
   font-weight: 900;
@@ -1362,8 +1334,8 @@ th {
   margin: 0;
   overflow: hidden;
   border: 1px solid rgba(82, 0, 255, 0.12);
-  border-radius: 8px;
-  background: #ffffff;
+  border-radius: var(--radius);
+  background: var(--surface);
   box-shadow: var(--soft-shadow);
 }
 
@@ -1395,10 +1367,10 @@ th {
   align-items: center;
   justify-content: space-between;
   gap: 1.2rem;
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: clamp(1.35rem, 4vw, 2.4rem);
   background: var(--ink);
-  color: #ffffff;
+  color: var(--surface);
   box-shadow: var(--soft-shadow);
 }
 
@@ -1424,7 +1396,7 @@ th {
 .site-footer {
   margin-top: 2rem;
   background: var(--ink);
-  color: #ffffff;
+  color: var(--surface);
 }
 
 .footer-inner {
@@ -1492,7 +1464,6 @@ th {
 .nav-links a:focus-visible {
   color: var(--brand);
   background: var(--brand-softer);
-  outline: none;
 }
 
 .btn,
@@ -1517,7 +1488,7 @@ th {
 .feature-card,
 .audience-card,
 .privacy-grid .feature-card {
-  border-radius: 20px;
+  border-radius: 16px;
   box-shadow: var(--card-shadow);
 }
 
@@ -1658,20 +1629,6 @@ th {
 
 /* Platform visual consistency shared with the current landing pages. */
 .app-page {
-  --brand: #5200ff;
-  --brand-dark: #3700b3;
-  --brand-softer: #f7f3ff;
-  --accent: #3dffd0;
-  --bg: #f8f7f3;
-  --surface: #ffffff;
-  --text: #1d1930;
-  --muted: #625b70;
-  --line: #e2ddea;
-  --primary: var(--brand);
-  --primary-dark: var(--brand-dark);
-  --success: var(--brand);
-  --shadow: 0 12px 34px rgba(15, 23, 42, 0.08);
-  --font-body: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
@@ -1679,8 +1636,8 @@ th {
 
 .app-page .app-header,
 .app-page .app-footer {
-  background: #160033;
-  color: #ffffff;
+  background: var(--ink);
+  color: var(--surface);
 }
 
 .app-page .app-header {
@@ -1708,7 +1665,7 @@ th {
 .app-page .primary-button,
 .app-page .success-button {
   background: var(--brand);
-  color: #ffffff;
+  color: var(--surface);
   box-shadow: 0 16px 30px rgba(82, 0, 255, 0.23);
 }
 
@@ -1721,7 +1678,7 @@ th {
 .app-page .secondary-button,
 .app-page .ghost-button {
   border: 1px solid rgba(82, 0, 255, 0.18);
-  background: #ffffff;
+  background: var(--surface);
   color: var(--brand-dark);
 }
 
@@ -1743,13 +1700,13 @@ th {
   color: var(--brand-dark);
 }
 
-/* Smart Plants motion alignment: state changes remain clear without decorative loops. */
-@keyframes smartplants-soft-rise {
-  from { opacity: 0; transform: translateY(12px); }
+/* Motion: state changes stay clear without decorative loops (see brand_motion.md). */
+@keyframes wind-rise {
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes smartplants-fade-in {
+@keyframes wind-fade {
   from { opacity: 0; }
   to { opacity: 1; }
 }
@@ -1777,39 +1734,55 @@ textarea {
     transform var(--motion-fast) var(--ease-standard);
 }
 
-.workflow-step:hover,
-.workflow-step:focus-visible {
-  transform: translateY(-2px);
-}
-
-.step-card:hover,
-.feature-card:hover,
-.audience-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--soft-shadow);
+.workflow-step:hover {
+  transform: translateY(-1px);
 }
 
 .overlay {
-  animation: smartplants-fade-in var(--motion-fast) var(--ease-standard);
+  animation: wind-fade var(--motion-fast) var(--ease-standard);
 }
 
 .modal {
-  animation: smartplants-soft-rise var(--motion-medium) var(--ease-out);
+  animation: wind-rise var(--motion-medium) var(--ease-out);
 }
 
+/* Reduced motion keeps the timing and swaps movement for fades. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
+  html {
+    scroll-behavior: auto;
+  }
+
+  .modal {
+    animation-name: wind-fade;
+  }
+
+  .btn:hover,
+  .menu-button:hover,
+  .tree-node:hover,
+  .steam-code-help-button:hover,
+  .workflow-step:hover,
+  .app-page .workflow-step:hover,
+  .app-page .primary-button:hover,
+  .app-page .secondary-button:hover,
+  .app-page .success-button:hover,
+  .app-page .danger-button:hover,
+  .app-page .ghost-button:hover,
+  .app-page .header-actions .primary-button:hover,
+  .app-page .header-actions .secondary-button:hover,
+  .app-page .header-actions .ghost-button:hover {
+    transform: none;
+  }
+
+  /* A data level is updated in place rather than grown. */
+  .battery-level {
+    transition: none;
   }
 }
 
 .app-page .workflow-step.is-complete {
   border-color: var(--brand);
   background: var(--brand);
-  color: #ffffff;
+  color: var(--surface);
 }
 
 .app-page .workflow-section,
@@ -1829,7 +1802,6 @@ textarea {
 .app-page textarea:focus {
   border-color: var(--brand);
   box-shadow: 0 0 0 3px rgba(82, 0, 255, 0.12);
-  outline: none;
 }
 
 @media (max-width: 560px) {
@@ -1880,7 +1852,7 @@ textarea {
 .app-page .danger-button,
 .app-page .ghost-button {
   min-height: 42px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 0.7em 1.1em;
   font-weight: 700;
   box-shadow: 0 2px 8px rgba(82, 0, 255, 0.08);
@@ -1936,7 +1908,7 @@ textarea {
   box-shadow: 0 0 0 3px var(--brand-soft);
 }
 
-/* Workflow controls follow the shared Smart Plants step-navigation model. */
+/* Workflow controls: pill steps with a sliding active indicator. */
 .app-page .workflow-step {
   min-height: 2.5rem;
   padding: 0.45rem 0.65rem;
@@ -1954,12 +1926,10 @@ textarea {
   border-color: var(--brand);
   background: var(--brand-softer);
   color: var(--brand-dark);
-  transform: translateY(-2px);
 }
 
-.app-page .workflow-step:focus-visible {
-  outline: 3px solid rgba(61, 255, 208, 0.6);
-  outline-offset: 2px;
+.app-page .workflow-step:hover {
+  transform: translateY(-1px);
 }
 
 .app-page .workflow-step.is-active:hover,
@@ -1992,7 +1962,7 @@ textarea {
   }
 }
 
-/* Keep platform controls on the shared Smart Plants timing layer. */
+/* Keep platform controls on the shared timing layer. */
 .app-page .primary-button,
 .app-page .secondary-button,
 .app-page .success-button,
@@ -2074,4 +2044,138 @@ textarea {
   }
 
   .menu-button { display: none; }
+}
+
+/* Focus: one visible ring for every interactive element (brand-dark, about 11:1 on white). */
+:where(a, button, input, select, textarea, summary, label[role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* On ink surfaces the ring turns white. */
+.cta-band,
+.site-footer {
+  --focus-ring: var(--focus-ring-on-dark);
+}
+
+/* Loading state: three dots (7 px, 900 ms, 120 ms apart) and an announced status line. */
+.wind-loader {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.wind-loader:empty {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.wind-loader__dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.wind-loader__dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand);
+  animation: wind-dot 900ms var(--ease-standard) infinite;
+}
+
+.wind-loader__dots i:nth-child(2) { animation-delay: 120ms; }
+.wind-loader__dots i:nth-child(3) { animation-delay: 240ms; }
+
+@keyframes wind-dot {
+  0%, 100% { opacity: 0.52; transform: scale(0.6); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes wind-dot-fade {
+  0%, 100% { opacity: 0.52; }
+  50% { opacity: 1; }
+}
+
+/* Sliding indicator: one purple pill slides behind the active step; completed steps are tinted. */
+.app-page .workflow-nav.has-indicator {
+  position: relative;
+  isolation: isolate;
+}
+
+.workflow-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border-radius: 999px;
+  background: var(--brand);
+  box-shadow: 0 10px 22px rgba(82, 0, 255, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--motion-medium) var(--ease-standard),
+    opacity var(--motion-medium) var(--ease-standard);
+}
+
+.app-page .workflow-nav.has-indicator .workflow-step,
+.app-page .workflow-nav.has-indicator .workflow-step:hover,
+.app-page .workflow-nav.has-indicator .workflow-step:focus-visible,
+.app-page .workflow-nav.has-indicator .workflow-step.is-complete,
+.app-page .workflow-nav.has-indicator .workflow-step.is-active,
+.app-page .workflow-nav.has-indicator .workflow-step.is-active:hover,
+.app-page .workflow-nav.has-indicator .workflow-step.is-complete:hover {
+  position: relative;
+  border-color: transparent;
+  background: transparent;
+  color: var(--brand-dark);
+}
+
+.app-page .workflow-nav.has-indicator .workflow-step::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border: 1px solid rgba(82, 0, 255, 0.32);
+  border-radius: inherit;
+  background: var(--surface);
+  transition:
+    background-color var(--motion-fast) var(--ease-standard),
+    border-color var(--motion-fast) var(--ease-standard);
+}
+
+.app-page .workflow-nav.has-indicator .workflow-step:hover::before,
+.app-page .workflow-nav.has-indicator .workflow-step.is-complete::before {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+
+/* The label turns white as the pill arrives, not before. */
+.app-page .workflow-nav.has-indicator .workflow-step.is-active,
+.app-page .workflow-nav.has-indicator .workflow-step.is-active:hover {
+  color: var(--surface);
+  transition: color var(--motion-fast) var(--ease-standard) 110ms;
+}
+
+/* No lift here: a transform would lift the step's background above the sliding pill. The tint is the hover cue. */
+.app-page .workflow-nav.has-indicator .workflow-step:hover {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wind-loader__dots i {
+    animation-name: wind-dot-fade;
+  }
+
+  .workflow-indicator {
+    transition: opacity var(--motion-medium) var(--ease-standard);
+  }
 }

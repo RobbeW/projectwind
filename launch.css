@@ -1,0 +1,111 @@
+/* © 2026 Robbe Wulgaert - AI in de Klas */
+/* Launch mark: a wind turbine assembles (mast, three blades, aqua hub). See brand_motion.md. */
+
+.wind-launch {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  color: var(--surface);
+  background:
+    radial-gradient(ellipse at 50% 36%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 64%),
+    var(--brand);
+  font-family: var(--font-body);
+  transition: opacity 240ms var(--ease-standard);
+}
+
+.wind-launch.is-leaving {
+  opacity: 0;
+}
+
+.wind-launch__content {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.wind-launch__mark {
+  width: 8.5rem;
+  height: 8.5rem;
+  margin-bottom: 0.75rem;
+  overflow: visible;
+}
+
+.wind-launch__mast,
+.wind-launch__blade {
+  fill: var(--surface);
+}
+
+.wind-launch__hub {
+  fill: var(--accent);
+}
+
+/* Each shape: 360-420 ms, about 130 ms apart; the hub lands last at about 1 s. */
+.wind-launch__mast {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: wind-launch-grow 420ms 80ms var(--ease-out) both;
+}
+
+.wind-launch__blade {
+  transform-box: view-box;
+  transform-origin: 48px 40px;
+  animation: wind-launch-extend 380ms var(--ease-out) both;
+}
+
+.wind-launch__blade--1 { animation-delay: 210ms; }
+.wind-launch__blade--2 { animation-delay: 340ms; }
+.wind-launch__blade--3 { animation-delay: 470ms; }
+
+.wind-launch__hub {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: wind-launch-pop 360ms 600ms var(--ease-out) both;
+}
+
+.wind-launch__title {
+  margin: 0;
+  font-size: clamp(1.85rem, 6vw, 2.6rem);
+  font-weight: 750;
+  line-height: 1.1;
+  animation: wind-launch-rise var(--motion-slow) 340ms var(--ease-out) both;
+}
+
+@keyframes wind-launch-grow {
+  from { opacity: 0; transform: scaleY(0); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes wind-launch-extend {
+  from { opacity: 0; transform: scale(0); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes wind-launch-pop {
+  0% { opacity: 0; transform: scale(0); }
+  70% { opacity: 1; transform: scale(1.25); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes wind-launch-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes wind-launch-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Reduced motion: same timing and order, fades only. */
+@media (prefers-reduced-motion: reduce) {
+  .wind-launch__mast,
+  .wind-launch__blade,
+  .wind-launch__hub,
+  .wind-launch__title {
+    animation-name: wind-launch-fade;
+  }
+}

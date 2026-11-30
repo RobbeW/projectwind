@@ -23,6 +23,9 @@ window.addEventListener('DOMContentLoaded', () => {
   const els = {
     compatibilityNotice: $('compatibility-notice'),
     connectionStatus: $('connection-status'),
+    connectLoader: $('connect-loader'),
+    reportLoader: $('report-loader'),
+    workflowNav: document.querySelector('.workflow-nav'),
     workflowLinks: [...document.querySelectorAll('[data-step-link]')],
     setupChecklist: $('setup-checklist'),
     diagnosticSummary: $('diagnostic-summary'),
@@ -79,6 +82,8 @@ window.addEventListener('DOMContentLoaded', () => {
 
   const BATTERY_CAPACITY_MAH = 3361;
   const BATTERY_NOMINAL_V = 3.7;
+  const LOADER_MIN_MS = 450;
+  let workflowIndicator = null;
   const BATTERY_WH = (BATTERY_CAPACITY_MAH / 1000) * BATTERY_NOMINAL_V;
   const BAUD_RATE = 115200;
   const MAX_LIVE_POINTS = 220;
@@ -170,9 +175,16 @@ window.addEventListener('DOMContentLoaded', () => {
       }
       openOverlay(els.reportModal);
     });
-    els.reportForm.addEventListener('submit', (event) => {
+    els.reportForm.addEventListener('submit', async (event) => {
       event.preventDefault();
-      generatePdfReport();
+      const loader = showLoader(els.reportLoader, 'Rapport wordt opgemaakt');
+      await nextPaint();
+      try {
+        generatePdfReport({ keepOpen: true });
+      } finally {
+        await loader.done();
+        closeOverlay(els.reportModal);
+      }
     });
 
     [els.trialName, els.trialVariable, els.trialValue].forEach((input) => {
@@ -206,6 +218,7 @@ window.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('pagehide', () => savePlatformState());
     window.addEventListener('beforeunload', () => savePlatformState());
 
+    getWorkflowIndicator();
     els.workflowLinks.forEach((link) => {
       link.addEventListener('click', () => {
         setActiveWorkflowLink(link.dataset.stepLink);
@@ -599,8 +612,10 @@ window.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    let loader = null;
     try {
       state.port = await navigator.serial.requestPort();
+      loader = showLoader(els.connectLoader, 'Verbinden met micro:bit');
       await state.port.open({ baudRate: BAUD_RATE });
       state.reader = state.port.readable
         .pipeThrough(new TextDecoderStream())
@@ -619,7 +634,41 @@ window.addEventListener('DOMContentLoaded', () => {
       console.error('Verbindingsfout:', err);
       updateDiagnostics('Verbinding mislukt.', [String(err)]);
       alert(`Verbindingsfout: ${err}`);
+    } finally {
+      loader?.done();
     }
+  }
+
+  // Loading state (brand_motion.md): three pulsing dots and an announced status line, shown for about 450 ms.
+  // It never holds back the work itself: done() only keeps the label up until the minimum time has passed.
+  function showLoader(host, label) {
+    const started = performance.now();
+    const region = host?.closest('form, header, section') || host;
+    if (host) {
+      host.innerHTML = '<span class="wind-loader__dots" aria-hidden="true"><i></i><i></i><i></i></span>';
+      host.append(document.createTextNode(label));
+      region?.setAttribute('aria-busy', 'true');
+    }
+    return {
+      async done() {
+        const wait = Math.max(0, LOADER_MIN_MS - (performance.now() - started));
+        if (wait) {
+          await new Promise((resolve) => window.setTimeout(resolve, wait));
+        }
+        if (host) {
+          host.textContent = '';
+          region?.removeAttribute('aria-busy');
+        }
+      },
+    };
+  }
+
+  // Wait one paint so the loader shows; a hidden tab paints no frames, so never wait longer than 50 ms.
+  function nextPaint() {
+    return new Promise((resolve) => {
+      window.requestAnimationFrame(() => window.requestAnimationFrame(resolve));
+      window.setTimeout(resolve, 50);
+    });
   }
 
   function startMeasurement(source) {
@@ -917,7 +966,7 @@ window.addEventListener('DOMContentLoaded', () => {
     els.energyFormula.textContent = `Energie telt elk stukje vermogen op over de tijd: ${point.energyWh.toFixed(5)} Wh na ${(point.elapsedMs / 1000).toFixed(1)} s; laatste dt = ${(point.dtMs / 1000).toFixed(2)} s.`;
 
     const percent = clamp((point.energyWh / BATTERY_WH) * 100, 0, 100);
-    els.batteryLevel.style.height = `${percent}%`;
+    els.batteryLevel.style.transform = `scaleY(${percent / 100})`;
     els.chargePercent.textContent = `${percent.toFixed(2)}%`;
 
     const elapsedHr = point.elapsedMs / 3600000;
@@ -1083,7 +1132,7 @@ window.addEventListener('DOMContentLoaded', () => {
     els.energy.textContent = '--';
     els.powerFormula.textContent = 'Spanning (V) is de elektrische duwkracht. Stroom (A) is hoeveel elektrische lading er loopt. Vermogen (W) vertelt hoeveel energie per seconde wordt opgewekt.';
     els.energyFormula.textContent = 'Energie (Wh) is al het vermogen samengeteld over de meettijd. De tijdstap komt uit de micro:bit.';
-    els.batteryLevel.style.height = '0%';
+    els.batteryLevel.style.transform = 'scaleY(0)';
     els.chargePercent.textContent = '0.00%';
     els.timeRemaining.textContent = '-- uur resterend';
   }
@@ -1225,7 +1274,7 @@ window.addEventListener('DOMContentLoaded', () => {
     URL.revokeObjectURL(url);
   }
 
-  function generatePdfReport() {
+  function generatePdfReport(options = {}) {
     if (!window.jspdf?.jsPDF) {
       alert('jsPDF kon niet geladen worden. Controleer vendor/jspdf.umd.min.js.');
       return;
@@ -1337,7 +1386,9 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     doc.save('Rapport_Onderzoekopdracht_IW.pdf');
-    closeOverlay(els.reportModal);
+    if (!options.keepOpen) {
+      closeOverlay(els.reportModal);
+    }
   }
 
   function addTextBlock(doc, y, title, text) {
@@ -1393,6 +1444,108 @@ window.addEventListener('DOMContentLoaded', () => {
     els.workflowLinks.forEach((link) => {
       link.classList.toggle('is-active', link.dataset.stepLink === stepId);
     });
+    getWorkflowIndicator().moveTo(stepId);
+  }
+
+  function getWorkflowIndicator() {
+    if (!workflowIndicator) {
+      workflowIndicator = createWorkflowIndicator(els.workflowNav, els.workflowLinks);
+    }
+    return workflowIndicator;
+  }
+
+  // Sliding indicator: the active-step pill slides to the new step in 260 ms (transform only).
+  // Latest wins: a move that arrives mid-slide waits for that slide to end; only the newest waiting move runs.
+  function createWorkflowIndicator(nav, links) {
+    if (!nav || !links.length) {
+      return { moveTo() {} };
+    }
+    const indicator = document.createElement('span');
+    indicator.className = 'workflow-indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    nav.prepend(indicator);
+    nav.classList.add('has-indicator');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let current = null;
+    let pending = null;
+    let moving = false;
+    let fallbackTimer = 0;
+
+    function linkFor(stepId) {
+      return links.find((link) => link.dataset.stepLink === stepId);
+    }
+
+    function place(link, animate) {
+      if (!link || !link.offsetWidth) {
+        indicator.style.opacity = '0';
+        return false;
+      }
+      if (!animate) {
+        indicator.style.transition = 'none';
+      }
+      indicator.style.width = `${link.offsetWidth}px`;
+      indicator.style.height = `${link.offsetHeight}px`;
+      indicator.style.transform = `translate(${link.offsetLeft}px, ${link.offsetTop}px)`;
+      indicator.style.opacity = '1';
+      if (!animate) {
+        void indicator.offsetWidth;
+        indicator.style.transition = '';
+      }
+      return true;
+    }
+
+    function finish() {
+      window.clearTimeout(fallbackTimer);
+      moving = false;
+      const next = pending;
+      pending = null;
+      if (next && next !== current) {
+        moveTo(next);
+      }
+    }
+
+    function moveTo(stepId) {
+      if (stepId === current) {
+        return;
+      }
+      if (moving) {
+        pending = stepId;
+        return;
+      }
+      const link = linkFor(stepId);
+      const first = current === null;
+      current = stepId;
+      if (first) {
+        place(link, false);
+        return;
+      }
+      if (reducedMotion.matches) {
+        // Same timing, no movement: jump while hidden, then fade in.
+        indicator.style.transition = 'none';
+        indicator.style.opacity = '0';
+        void indicator.offsetWidth;
+        indicator.style.transition = '';
+      }
+      if (!place(link, true)) {
+        return;
+      }
+      moving = true;
+      fallbackTimer = window.setTimeout(finish, 320);
+    }
+
+    indicator.addEventListener('transitionend', (event) => {
+      if (event.propertyName === 'transform' || event.propertyName === 'opacity') {
+        finish();
+      }
+    });
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => place(linkFor(current), false)).observe(nav);
+    }
+    const initial = links.find((link) => link.classList.contains('is-active'));
+    if (initial) {
+      moveTo(initial.dataset.stepLink);
+    }
+    return { moveTo };
   }
 
   function openOverlay(overlay) {

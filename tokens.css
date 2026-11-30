@@ -1,0 +1,38 @@
+/* © 2026 Robbe Wulgaert - AI in de Klas */
+/* Project Wind token layer. Every page loads this first; style.css, launch.css and the evaluation page read from it. */
+
+:root {
+  color-scheme: light;
+  --bg: #F8F7F3;
+  --surface: #FFFFFF;
+  --surface-strong: #f1ecff;
+  --text: #1D1930;
+  --muted: #625B70;
+  --line: #E2DDEA;
+  --primary: #5200FF;
+  --primary-dark: #3700B3;
+  --success: #5200FF;
+  --danger: #d0006f;
+  --warning: #ffb000;
+  --shadow: 0 12px 34px rgba(15, 23, 42, 0.08);
+  --brand: #5200FF;
+  --brand-dark: #3700B3;
+  --brand-soft: #F7F3FF;
+  --brand-softer: #F7F3FF;
+  --accent: #3DFFD0;
+  --ink: #160033;
+  --max-width: 1180px;
+  --soft-shadow: 0 18px 55px rgba(32, 20, 54, 0.1);
+  --font-body: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --radius: 12px;
+  --focus-ring: var(--brand-dark);
+  --focus-ring-on-dark: #FFFFFF;
+  --motion-fast: 150ms;
+  --motion-medium: 260ms;
+  --motion-slow: 520ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-size-hero: clamp(2.45rem, 7vw, 5.8rem);
+  --font-size-section-title: clamp(1.8rem, 4vw, 3.25rem);
+  --font-size-lead: clamp(1.05rem, 2vw, 1.32rem);
+}
